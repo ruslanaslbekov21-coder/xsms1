@@ -10,7 +10,7 @@ BOT_TOKEN = os.getenv("BOT_TOKEN", "ВАШ_ТОКЕН")
 ADMIN_ID = int(os.getenv("ADMIN_ID", "9121832289"))
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "@XsmsKG")  # для пополнения через админа
 CHANNEL = os.getenv("CHANNEL", "@XsmsKGZ")  # обязательная подписка; пусто = выключено
-PROVIDER_API_KEY = os.getenv("PROVIDER_API_KEY", "")  # ключ поставщика номеров
+PROVIDER_API_KEY = os.getenv("PROVIDER_API_KEY", "01a27df7-47cd-7109-ba9e-10b838d67fa4")  # ключ поставщика номеров
 # Сколько единиц баланса (CURRENCY) даётся за 1 Telegram Star. Подберите под свою цену.
 STAR_RATE = float(os.getenv("STAR_RATE", "1.5"))
 CURRENCY = "₽"          # можно поменять на "сом"
