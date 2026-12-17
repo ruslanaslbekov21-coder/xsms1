@@ -502,9 +502,9 @@ async def refundstars(m: Message):
                          (parts[1],)).fetchone()
     if not row:
         return await m.answer("Формат: /refundstars charge_id (платёж не найден или уже возвращён)")
-    await m.bot.refund_star_payment(user_id=row[0], telegram_payment_charge_id=parts[1])
+      await m.bot.refund_star_payment(user_id=row[0], telegram_payment_charge_id=parts[1])
     db.execute("UPDATE payments SET refunded=1 WHERE charge_id=?", (parts[1],))
-        db.execute("UPDATE users SET balance=MAX(0, balance-?) WHERE id=?", (row[1], row[0]))
+    db.execute("UPDATE users SET balance=MAX(0, balance-?) WHERE id=?", (row[1], row[0]))
     db.commit()
     await m.answer("Возврат выполнен")
 
