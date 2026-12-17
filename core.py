@@ -416,8 +416,10 @@ class GreedyProvider(Provider):
     async def get_code(self, order_id: str) -> str | None:
         text = await self._call("getStatus", id=order_id)
         if text.startswith("STATUS_OK"):
-     raise ProviderError("STATUS_CANCEL")
-        return None  # STATUS_WAIT_CODE / STATUS_WAIT_RETRY / прочее — ждём дальше
+            return text.split(":", 1)[1].strip() if ":" in text else None
+        if text.startswith("STATUS_CANCEL"):
+            raise ProviderError("STATUS_CANCEL")
+        return None
 
     async def finish(self, order_id: str):
         await self._call("setStatus", id=order_id, status=6)
