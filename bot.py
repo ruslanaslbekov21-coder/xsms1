@@ -60,7 +60,7 @@ def link(cid, uid):
     return f'<a href="tg://user?id={uid}">{html.escape(str(get(cid, uid, "name") or uid))}</a>'
 
 async def rank(bot, cid, uid):
-    if uid == OWNER_ID:
+    if uid == OWNER_ID:9093820627
         return 4
     m = await bot.get_chat_member(cid, uid)
     if m.status == "creator":
